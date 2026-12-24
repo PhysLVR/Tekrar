@@ -1,0 +1,243 @@
+/* =========================================================
+   Wallpaper Layer & Preview Swatches
+   Lector signatures/patterns/galaxy + Promptam live canvas
+   ========================================================= */
+
+.tekrar-wall-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-wall, 0);
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--wall-opacity, 0.45);
+  filter: blur(var(--wall-blur, 0px));
+  transition: opacity 0.35s var(--ease-out), filter 0.35s var(--ease-out);
+}
+
+.tekrar-wall-layer[hidden] {
+  display: none !important;
+}
+
+.tekrar-wall-canvas,
+.tekrar-wall-img,
+.tekrar-wall-layer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tekrar-wall-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Lector CSS Patterns */
+.tekrar-wall-layer.is-pattern-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--text-primary) 18%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tekrar-wall-layer.is-pattern-blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
+
+.tekrar-wall-layer.is-pattern-leaves {
+  background-image: url("/assets/wallpapers/leaves.webp");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+}
+
+/* Lector Signature Wallpapers */
+.tekrar-wall-layer[class*="is-signature-"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 52%, var(--text-primary));
+  opacity: 0.85;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.tekrar-wall-layer.is-signature-vivid::before {
+  -webkit-mask-image: url("/assets/signatures/vivid.svg");
+  mask-image: url("/assets/signatures/vivid.svg");
+  -webkit-mask-size: 96px 96px;
+  mask-size: 96px 96px;
+}
+
+.tekrar-wall-layer.is-signature-iran::before {
+  -webkit-mask-image: url("/assets/signatures/iran.png");
+  mask-image: url("/assets/signatures/iran.png");
+  -webkit-mask-size: 220px 220px;
+  mask-size: 220px 220px;
+  opacity: 0.52;
+}
+
+.tekrar-wall-layer.is-signature-petal::before {
+  -webkit-mask-image: url("/assets/signatures/stipple-petal.svg");
+  mask-image: url("/assets/signatures/stipple-petal.svg");
+  -webkit-mask-size: 120px 104px;
+  mask-size: 120px 104px;
+  opacity: 0.78;
+}
+
+.tekrar-wall-layer.is-signature-woven::before {
+  -webkit-mask-image: url("/assets/signatures/woven-prism.svg");
+  mask-image: url("/assets/signatures/woven-prism.svg");
+  -webkit-mask-size: 360px 207.84px;
+  mask-size: 360px 207.84px;
+  opacity: 0.55;
+}
+
+/* Ensure main screens sit above wallpaper layer */
+#home-screen,
+#app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Disable wallpaper in Hi-Contrast theme or Print */
+:root[data-preset="hicontrast"] .tekrar-wall-layer {
+  display: none !important;
+}
+
+@media print {
+  .tekrar-wall-layer {
+    display: none !important;
+  }
+}
+
+/* Wallpaper Preview Cards inside Settings */
+.wall-prev {
+  position: relative;
+  height: 54px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-recess);
+  overflow: hidden;
+}
+
+.wall-prev.is-none {
+  background: linear-gradient(135deg, var(--surface-canvas), var(--surface-subtle));
+}
+
+.wall-prev.is-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--text-primary) 26%, transparent) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.wall-prev.is-blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.wall-prev.is-leaves {
+  background-image: url("/assets/wallpapers/leaves.webp");
+  background-size: 110px 110px;
+}
+
+.wall-prev[class*="is-sig-"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 55%, var(--text-primary));
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.wall-prev.is-sig-vivid::after {
+  -webkit-mask-image: url("/assets/signatures/vivid.svg");
+  mask-image: url("/assets/signatures/vivid.svg");
+  -webkit-mask-size: 40px 40px;
+  mask-size: 40px 40px;
+}
+
+.wall-prev.is-sig-iran::after {
+  -webkit-mask-image: url("/assets/signatures/iran.png");
+  mask-image: url("/assets/signatures/iran.png");
+  -webkit-mask-size: 72px 72px;
+  mask-size: 72px 72px;
+}
+
+.wall-prev.is-sig-petal::after {
+  -webkit-mask-image: url("/assets/signatures/stipple-petal.svg");
+  mask-image: url("/assets/signatures/stipple-petal.svg");
+  -webkit-mask-size: 48px 42px;
+  mask-size: 48px 42px;
+}
+
+.wall-prev.is-sig-woven::after {
+  -webkit-mask-image: url("/assets/signatures/woven-prism.svg");
+  mask-image: url("/assets/signatures/woven-prism.svg");
+  -webkit-mask-size: 92px 54px;
+  mask-size: 92px 54px;
+}
+
+.wall-prev.is-koi-pond {
+  background:
+    radial-gradient(circle at 28% 58%, rgba(235, 92, 62, 0.85) 0 11%, transparent 12%),
+    radial-gradient(circle at 66% 40%, rgba(248, 250, 252, 0.9) 0 9%, transparent 10%),
+    radial-gradient(circle at 63% 42%, rgba(220, 62, 48, 0.85) 0 4.5%, transparent 5.5%),
+    radial-gradient(circle at 82% 72%, rgba(56, 142, 108, 0.7) 0 16%, transparent 17%),
+    linear-gradient(135deg, #0d2b35 0%, #103e48 55%, #09202a 100%);
+}
+
+.wall-prev.is-galaxy {
+  background:
+    radial-gradient(circle at 75% 28%, rgba(167, 139, 250, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 25% 75%, rgba(56, 189, 248, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 30% 25%, #fff 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 62% 58%, #fff 0 1px, transparent 1.5px),
+    #07061a;
+}
+
+.wall-prev.is-particles {
+  background:
+    radial-gradient(circle at 20% 30%, var(--accent) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 55% 65%, var(--accent) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 80% 35%, var(--accent) 0 1.8px, transparent 2.3px),
+    radial-gradient(circle at 38% 78%, color-mix(in srgb, var(--accent) 60%, #fff) 0 1.5px, transparent 2px),
+    var(--surface-recess);
+}
+
+.wall-prev.is-constellation {
+  background:
+    linear-gradient(125deg, transparent 34%, color-mix(in srgb, var(--accent) 40%, transparent) 35%, transparent 36%),
+    linear-gradient(35deg, transparent 48%, color-mix(in srgb, var(--accent) 40%, transparent) 49%, transparent 50%),
+    radial-gradient(circle at 25% 32%, var(--accent) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle at 56% 52%, var(--accent) 0 2.2px, transparent 2.8px),
+    radial-gradient(circle at 80% 28%, var(--accent) 0 2.2px, transparent 2.8px),
+    var(--surface-recess);
+}
+
+.wall-prev.is-flow {
+  background:
+    radial-gradient(110% 60% at 50% 100%, transparent 58%, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent 62%),
+    radial-gradient(120% 60% at 50% 0%, transparent 55%, color-mix(in srgb, var(--accent) 30%, transparent) 57%, transparent 59%),
+    var(--surface-recess);
+}
+
+.wall-prev.is-circuit {
+  background:
+    linear-gradient(to right, transparent 28%, color-mix(in srgb, var(--accent) 45%, transparent) 29%, transparent 30%),
+    linear-gradient(to bottom, transparent 58%, color-mix(in srgb, var(--accent) 45%, transparent) 59%, transparent 60%),
+    radial-gradient(circle at 29% 59%, var(--accent) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 72% 28%, var(--accent) 0 2px, transparent 2.5px),
+    var(--surface-recess);
+}
+
+.wall-prev img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

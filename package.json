@@ -1,0 +1,15 @@
+{
+  "name": "tekrar-app",
+  "private": true,
+  "version": "2.5.0",
+  "type": "module",
+  "description": "تکرار — صفحه اصلی مینیمال و ردیاب عادت‌های روزانه با سه تم لکتور و والپیپرهای زنده پرامپتام",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

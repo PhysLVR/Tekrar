@@ -1,0 +1,6 @@
+name = "tekrar-search-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Optional: add a Brave Search API key via secret for richer results:
+# wrangler secret put BRAVE_API_KEY

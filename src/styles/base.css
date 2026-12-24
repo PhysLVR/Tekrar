@@ -1,0 +1,494 @@
+/* =========================================================
+   Base Reset, Typography, Scrollbars & Clean Ambient Backdrop
+   (Repeating SVG backgrounds intentionally removed)
+   ========================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+html.lock {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--grad-selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+img, svg {
+  display: block;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ic {
+  flex: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.noscript-msg {
+  padding: var(--sp-10);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: var(--r-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+  background-clip: content-box;
+}
+
+.hscroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hscroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.hscroll::-webkit-scrollbar-thumb {
+  border: 0;
+  background: var(--line-2);
+}
+
+/* Restrained, non-repeating neutral ambient glow */
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: var(--z-bg);
+  opacity: 0.45;
+}
+
+.ambient-1 {
+  width: 48vw;
+  height: 48vw;
+  min-width: 320px;
+  min-height: 320px;
+  top: -22%;
+  inset-inline-start: -12%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.14), transparent 70%);
+}
+
+.ambient-2 {
+  width: 42vw;
+  height: 42vw;
+  min-width: 280px;
+  min-height: 280px;
+  bottom: -24%;
+  inset-inline-end: -10%;
+  background: radial-gradient(circle, rgba(34, 184, 207, 0.11), transparent 70%);
+}
+
+html[data-theme="light"] .ambient {
+  opacity: 0.35;
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================================
+   Smooth View Transitions, Shimmer Skeleton, Custom Dropdown & Cookie Bar
+   ========================================================= */
+@keyframes tkViewIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#view-today.anim,
+#view-week.anim,
+#view-stats.anim {
+  animation: tkViewIn 260ms var(--ease-out) both;
+}
+
+/* Shimmer Boot Skeleton */
+#bootSkeleton {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg);
+  transition: opacity 280ms var(--ease-out), visibility 280ms;
+}
+
+#bootSkeleton.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tk-sk-head {
+  position: absolute;
+  top: 20px;
+  left: clamp(16px, 4vw, 40px);
+  right: clamp(16px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tk-sk-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.tk-sk-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+}
+
+.tk-sk-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-primary) 9%, transparent) 50%,
+    transparent 100%
+  );
+  animation: tkShimmer 1.35s infinite ease-in-out;
+}
+
+@keyframes tkShimmer {
+  100% { transform: translateX(100%); }
+}
+
+.tk-sk-logo { width: 96px; height: 24px; border-radius: var(--r-sm); }
+.tk-sk-dot { width: 34px; height: 34px; border-radius: var(--r-sm); }
+.tk-sk-clock { width: 148px; height: 52px; border-radius: var(--r-md); }
+.tk-sk-sub { width: 210px; height: 16px; border-radius: var(--r-pill); }
+.tk-sk-search { width: min(560px, 90vw); height: 50px; border-radius: var(--r-pill); }
+.tk-sk-grid {
+  width: min(860px, 92vw);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.tk-sk-card { height: 112px; border-radius: var(--r-lg); }
+
+@media (max-width: 720px) {
+  .tk-sk-grid { grid-template-columns: 1fr; }
+}
+
+/* Custom Dropdown Component */
+.tk-dd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.tk-dd.is-block {
+  display: flex;
+  width: 100%;
+}
+
+.tk-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.tk-dd-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.tk-dd.open .tk-dd-btn {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.tk-dd-chev {
+  display: inline-flex;
+  opacity: 0.72;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.tk-dd-chev svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tk-dd.open .tk-dd-chev {
+  transform: rotate(180deg);
+}
+
+.tk-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(280px, 84vw);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--float-bg);
+  backdrop-filter: var(--float-blur);
+  -webkit-backdrop-filter: var(--float-blur);
+  box-shadow: var(--shadow-overlay);
+  z-index: calc(var(--z-modal) + 10);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.tk-dd.open .tk-dd-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.tk-dd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  text-align: start;
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+
+.tk-dd-item:hover,
+.tk-dd-item:focus-visible {
+  background: var(--surface-nested);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.tk-dd-item.on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: var(--fw-semibold);
+}
+
+.tk-dd-check {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.tk-dd-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Cookie / Privacy Banner */
+.tk-cookie-bar {
+  position: fixed;
+  bottom: 16px;
+  inset-inline-start: 16px;
+  z-index: var(--z-toast);
+  width: min(390px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--float-bg);
+  backdrop-filter: var(--float-blur);
+  -webkit-backdrop-filter: var(--float-blur);
+  box-shadow: var(--shadow-overlay);
+  animation: tkViewIn 240ms var(--ease-out) both;
+}
+
+.tk-cookie-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.tk-cookie-head svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.tk-cookie-text {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.tk-cookie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+
+/* Seamless custom dropdown inside toolbar .sortwrap (fixes double-box) */
+.sortwrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: 38px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.sortwrap:hover,
+.sortwrap:has(.tk-dd.open) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.sortwrap .tk-dd {
+  min-width: 0;
+}
+
+.sortwrap .tk-dd-btn {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 2px !important;
+  min-height: 36px;
+  color: var(--text-primary);
+  gap: 6px;
+}
+
+.sortwrap .tk-dd-btn:hover {
+  background: transparent !important;
+}
+
+.sortwrap .tk-dd-menu {
+  inset-inline-start: auto;
+  inset-inline-end: -10px;
+  top: calc(100% + 8px);
+}
