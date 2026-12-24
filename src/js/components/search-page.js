@@ -176,7 +176,10 @@
       <article class="sp-result">
         <div class="sp-result-top">
           <span class="sp-result-domain">${App.esc(r.domain || '')}</span>
-          <span class="sp-result-src">${App.esc(r.source || 'Web')}</span>
+          ${(Array.isArray(r.sources) && r.sources.length > 1)
+            ? `<span class="sp-result-src">${lbl(`تأیید در ${r.sources.length} موتور`, `${r.sources.length} engines`)}: ${App.esc(r.sources.join(' + '))}</span>`
+            : `<span class="sp-result-src">${App.esc((Array.isArray(r.sources) && r.sources[0]) || r.source || 'Web')}</span>`
+          }
         </div>
         <a class="sp-result-title" ${attrs}>${App.esc(r.title)}</a>
         ${r.snippet ? `<div class="sp-result-snip">${App.esc(r.snippet)}</div>` : ''}

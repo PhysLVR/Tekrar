@@ -54,3 +54,9 @@ import './js/components/home.js';
 import './js/actions.js';
 import './js/events.js';
 import './js/main.js';
+
+// DEV-only Hybrid Search Lab GUI (excluded from production builds)
+if (import.meta.env.DEV) {
+  import('./styles/dev-search-gui.css');
+  import('./js/components/dev-search-gui.js');
+}
