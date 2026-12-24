@@ -680,7 +680,7 @@
       <div class="set-pane-title">${lbl('درباره', 'About')}</div>
       <div class="about-hero">
         <div class="about-icon">
-          <img src="/assets/favicon.svg" alt="Tekrar">
+          <img src="./assets/favicon.svg" alt="Tekrar">
         </div>
         <div class="about-hero-meta">
           <div class="about-hero-title">

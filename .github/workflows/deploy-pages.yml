@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       base_path:
-        description: "Subpath to build for (default: /tekrar/)"
+        description: "Optional subpath override (defaults to /<repo-name>/)"
         required: false
-        default: "/tekrar/"
+        default: ""
         type: string
 
 permissions:
@@ -31,7 +31,8 @@ jobs:
       - run: npm install
       - run: npm run build
         env:
-          VITE_BASE_PATH: ${{ inputs.base_path || '/tekrar/' }}
+          # Automatically matches /<repo-name>/ (never root / or ./)
+          VITE_BASE_PATH: ${{ inputs.base_path != '' && inputs.base_path || format('/{0}/', github.event.repository.name) }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
