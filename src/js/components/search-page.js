@@ -388,4 +388,4 @@
     buildApiUrl,
     initFromHash,
   };
-})(window.App = window.App || {});
+})(window.Tekrar = window.Tekrar || {});

@@ -224,4 +224,4 @@
     pull,
     applyPulledData,
   };
-})(window.App = window.App || {});
+})(window.Tekrar = window.Tekrar || {});
